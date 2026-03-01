@@ -1,0 +1,41 @@
+import sqlite3
+
+def init_db():
+    conn = sqlite3.connect('srm_audit.db')
+    cursor = conn.cursor()
+
+    # Module 3: Asset Inventory [cite: 46-48]
+    cursor.execute('''CREATE TABLE IF NOT EXISTS assets (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT, owner TEXT, location TEXT, 
+        type TEXT, cia_value TEXT, criticality_score INTEGER
+    )''')
+
+    # Module 4 & 5: Risk Assessment (OWASP Based) [cite: 52, 121]
+    cursor.execute('''CREATE TABLE IF NOT EXISTS risks (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        asset_id INTEGER, vulnerability TEXT,
+        likelihood INTEGER, impact INTEGER, 
+        risk_score INTEGER, risk_level TEXT,
+        FOREIGN KEY(asset_id) REFERENCES assets(id)
+    )''')
+
+    # Module 6 & 7: Audit & Evidence [cite: 130, 159]
+    cursor.execute('''CREATE TABLE IF NOT EXISTS audit_results (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        asset_id INTEGER, control_item TEXT,
+        status TEXT, evidence_path TEXT,
+        FOREIGN KEY(asset_id) REFERENCES assets(id)
+    )''')
+
+    # Pre-populate OWASP Library (Contoh sebagian dari 19 kerentanan) 
+    owasp_list = [('Injection', 'SQL Injection'), ('Broken Auth', 'Weak Password Policy'), 
+                  ('Sensitive Data', 'No HTTPS/TLS'), ('Access Control', 'IDOR')]
+    # Kamu bisa tambahkan sisanya sampai 19 data di sini
+    
+    conn.commit()
+    conn.close()
+    print("Database SQLite 3 Berhasil Dibuat!")
+
+if __name__ == '__main__':
+    init_db()

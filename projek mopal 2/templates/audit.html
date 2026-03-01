@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Security Audit & Evidence</h1>
+<form action="/audit" method="POST" enctype="multipart/form-data" class="bg-gray-800 p-6 rounded-xl space-y-4 border border-gray-700">
+    <input type="text" name="control" placeholder="Nama Kontrol (Contoh: MFA Policy)" class="w-full bg-gray-900 border border-gray-700 p-3 rounded" required>
+    <select name="status" class="w-full bg-gray-900 border border-gray-700 p-3 rounded">
+        <option>Compliant</option><option>Non-Compliant</option>
+    </select>
+    <label class="block text-xs text-gray-400">Upload Screenshot/PDF Evidence:</label>
+    <input type="file" name="evidence" class="w-full">
+    <button type="submit" class="bg-green-600 w-full py-3 rounded font-bold">Simpan Audit</button>
+</form>
+{% endblock %}
